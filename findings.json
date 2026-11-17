@@ -1,0 +1,361 @@
+{
+  "audit": {
+    "mode": "full",
+    "target": "https://bsstechnologies.com/cathodic-protection",
+    "date": "2026-11-16",
+    "input_method": "live-url",
+    "environment": "production",
+    "project_label": "BSS Technologies: Cathodic Protection page (UAE)",
+    "stack_label": "Next.js App Router + Payload CMS (Apache)",
+    "prepared_by": "Claude Code (seo-aeo-geo-audit skill)"
+  },
+  "summary": {
+    "total_checks_run": 76,
+    "passed": 53,
+    "warned": 15,
+    "failed": 8,
+    "scorecard": [
+      { "label": "Indexable duplicate hosts", "value_from": "2", "value_to": "0", "hint": "bsstech.algosium.com + bsstech-revamp-cms.vercel.app" },
+      { "label": "Detected archetype", "value_from": "auto", "value_to": "Marketing / corporate B2B (A)", "hint": "Service money page. No course / event / job / e-commerce checks applied" },
+      { "label": "Target keywords", "value_from": "-", "value_to": "4 + UAE", "hint": "cathodic protection, ... services, ... company, ... solutions (UAE)" },
+      { "label": "UAE mentions in page body", "value_from": "0", "value_to": "8+", "hint": "Only the footer says Abu Dhabi / Dubai" },
+      { "label": "Indexable content hidden until click", "value_from": "~1,100 words", "value_to": "0", "hint": "14 FAQ answers not in HTML" }
+    ]
+  },
+  "overview": "Audit of <strong>/cathodic-protection</strong> for UAE rankings on <em>cathodic protection</em>, <em>cathodic protection services</em>, <em>cathodic protection company</em> and <em>cathodic protection solutions</em>. Detected archetype: <strong>Marketing / corporate B2B</strong> (service money page). The technical foundation is sound: HTTP 200, self-canonical, indexable, same HTML for Googlebot and AI crawlers, fast server response (TTFB ~0.25 s). <strong>No Critical findings.</strong> The most urgent issue is off-page: <strong>two staging copies of the site (bsstech.algosium.com and bsstech-revamp-cms.vercel.app) are publicly indexable</strong>, and one of them appeared in search results for the UAE target queries where the live site did not. The on-page gaps are relevance and proof: the page never mentions the UAE in its title, H1 or body; its strongest content (14 FAQ answers, ~1,100 words) is not in the HTML until a visitor clicks; and the client logos, project experience and certifications that make BSS credible as a <em>company</em> are either client-side only or missing from this page.<br><br><strong>Not audited:</strong> Core Web Vitals (no PageSpeed API key provided, so not measured), Search Console / ranking data (no access), Google Business Profile (needs owner confirmation). Schema is excluded because the new schema is being deployed today.",
+  "additional_notes": "Rankings are earned by the page <em>and</em> the site. On-page fixes here are necessary but not sufficient for a head term like <em>cathodic protection company UAE</em>: supporting articles, UAE project pages, and third-party mentions (directories, AMPP UAE, industry press) carry a large share of the weight. Google states its AI features need no special optimisation; the AEO/GEO items below are good practice, not guarantees.",
+  "findings": [
+    {
+      "id": "SEO-000",
+      "severity": "high",
+      "confidence": 90,
+      "evidence_source": "curl: https://bsstech.algosium.com/cathodic-protection → 200, no noindex, self-canonical; https://bsstech-revamp-cms.vercel.app/cathodic-protection → 200, no noindex, canonical → bsstech.algosium.com. Both robots.txt allow crawling. A non-Google (US) search API returned bsstech-revamp-cms.vercel.app pages for 'cathodic protection company UAE' and 'cathodic protection solutions UAE'; bsstechnologies.com did not appear.",
+      "pillars": ["SEO", "AEO", "GEO"],
+      "audit_group": "Traditional SEO",
+      "category": "Technical",
+      "section_title": "Two indexable copies of the site compete with the live domain → staging blocked, duplicates redirected",
+      "section_intro": "The same pages are reachable on three hostnames, and two of them point their canonical away from bsstechnologies.com.",
+      "pages_affected": [
+        "https://bsstech.algosium.com/cathodic-protection",
+        "https://bsstech-revamp-cms.vercel.app/cathodic-protection",
+        "https://bsstechnologies.com/cathodic-protection"
+      ],
+      "location": "Hosting: bsstech.algosium.com (agency staging) and bsstech-revamp-cms.vercel.app (Vercel deployment)",
+      "finding_paragraphs": [
+        "<p><strong>bsstech.algosium.com</strong> serves a full copy of the site with HTTP 200, no <code>noindex</code>, and a <strong>self-referencing canonical</strong>, so it claims to be the original. <strong>bsstech-revamp-cms.vercel.app</strong> also serves the pages with 200 and canonicalises to the algosium copy, not to bsstechnologies.com. Both have a crawlable robots.txt.</p>",
+        "<p>When identical pages exist on several hosts, Google picks one to show, and it may not pick the live domain, especially for a page that went live recently while the copies existed earlier. A non-Google search API already returned the Vercel copy for <em>cathodic protection company UAE</em> and <em>cathodic protection solutions UAE</em>, with bsstechnologies.com absent. That needs confirming in Google, but it's the biggest single risk to ranking this page.</p>"
+      ],
+      "broken_code": "GET https://bsstech.algosium.com/cathodic-protection → 200\n<link rel=\"canonical\" href=\"https://bsstech.algosium.com/cathodic-protection\"/>\n\nGET https://bsstech-revamp-cms.vercel.app/cathodic-protection → 200\n<link rel=\"canonical\" href=\"https://bsstech.algosium.com/cathodic-protection\"/>",
+      "broken_language": "html",
+      "implementation_paragraphs": [
+        "<p>If the copies are no longer needed, <strong>301-redirect every path</strong> on both hosts to the same path on <code>https://bsstechnologies.com</code>. If staging must stay, put it behind a password (Vercel Deployment Protection or HTTP auth) or send <code>X-Robots-Tag: noindex</code> on every response. Don't block it in robots.txt alone, because then Google can't see the noindex. Then, in Search Console, verify the live domain, submit its sitemap, and check <em>URL Inspection</em> for /cathodic-protection: the Google-selected canonical must be bsstechnologies.com.</p>"
+      ],
+      "fixed_code": "// next.config.js on the staging deployments (or a Vercel redirect rule)\nasync redirects() {\n  return [{\n    source: '/:path*',\n    destination: 'https://bsstechnologies.com/:path*',\n    permanent: true,\n  }];\n}\n\n// OR, if staging must stay reachable for the team:\nasync headers() {\n  return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];\n}",
+      "fixed_language": "js",
+      "verify": "curl -sI https://bsstech.algosium.com/cathodic-protection → 301 to https://bsstechnologies.com/cathodic-protection (or 401, or X-Robots-Tag: noindex). Search Console URL Inspection on the live URL: 'Google-selected canonical' is the live URL."
+    },
+    {
+      "id": "SEO-001",
+      "severity": "high",
+      "confidence": 95,
+      "evidence_source": "Raw HTML word scan of <main> (footer excluded): 'uae' 0, 'abu dhabi' 0, 'dubai' 0, 'gcc' 0, 'middle east' 0",
+      "pillars": ["SEO", "AEO", "GEO"],
+      "audit_group": "Traditional SEO",
+      "category": "On-Page",
+      "section_title": "No UAE relevance on the page → explicit UAE service coverage",
+      "section_intro": "The target queries are UAE-specific, but nothing in the indexable body ties this page to the UAE.",
+      "page": "https://bsstechnologies.com/cathodic-protection",
+      "location": "<title>, <h1>, meta description, hero, body sections",
+      "finding_paragraphs": [
+        "<p>The words <strong>UAE, Abu Dhabi, Dubai, GCC</strong> and <strong>Middle East</strong> appear <strong>0 times</strong> in the page body. The only location signal is the site-wide footer address, which Google treats as boilerplate. The title, H1 and meta description are location-neutral.</p>",
+        "<p>For queries like <em>cathodic protection company in UAE</em>, Google and AI engines look for explicit evidence that the provider operates there: offices, emirates served, local projects, local client names. Competitors who state this plainly will outrank a page that implies it.</p>"
+      ],
+      "broken_code": "<title>Cathodic Protection Solutions | BSS Technologies</title>\n<h1>Cathodic Protection</h1>\n<!-- body: 0 mentions of UAE / Abu Dhabi / Dubai -->",
+      "broken_language": "html",
+      "implementation_paragraphs": [
+        "<p>Add a visible section <strong>“Cathodic protection services across the UAE”</strong> (about 150–200 words): Abu Dhabi head office and Dubai office, the emirates served, in-house manufacturing in the UAE, and 3–5 named UAE projects (e.g. ADNOC Ruwais 4th NGL Train, DEWA H Station, which already appear as testimonials on the homepage). Mention the UAE naturally in the hero copy and in the “Why choose” answer as well.</p>"
+      ],
+      "fixed_code": "<section id=\"cp-uae\">\n  <h2>Cathodic Protection Services Across the UAE</h2>\n  <p>BSS Technologies (Bin Sari Specialized Technologies) has delivered cathodic protection in the UAE since 1998, from its head office in Abu Dhabi and its office in Dubai. Our engineers design, supply, install and maintain CP systems for oil and gas, utilities, marine and civil infrastructure across Abu Dhabi, Dubai, Sharjah and the Northern Emirates.</p>\n  <ul>\n    <li><strong>ADNOC Gas Processing</strong> – CP system for the Ruwais 4th NGL Train</li>\n    <li><strong>DEWA</strong> – TR and CP system for fuel oil tanks, H Station Phase 2</li>\n    <!-- add 2–3 more UAE projects with year and scope -->\n  </ul>\n</section>",
+      "fixed_language": "html",
+      "verify": "curl -s https://bsstechnologies.com/cathodic-protection | grep -oi 'uae\\|abu dhabi\\|dubai' | wc -l  → 8 or more"
+    },
+    {
+      "id": "SEO-002",
+      "severity": "medium",
+      "confidence": 95,
+      "evidence_source": "Live <head> and DOM: title 'Cathodic Protection Solutions | BSS Technologies'; h1 'Cathodic Protection'; phrase counts: 'services' 0, 'company' 1 (in a broken sentence)",
+      "pillars": ["SEO", "AEO"],
+      "audit_group": "Traditional SEO",
+      "category": "On-Page",
+      "section_title": "Generic title / H1 → title, H1 and description aligned to the four target phrases + UAE",
+      "section_intro": "The title only targets one of the four phrases and the H1 is a bare topic label.",
+      "page": "https://bsstechnologies.com/cathodic-protection",
+      "location": "<head> title + meta description; hero <h1>",
+      "finding_paragraphs": [
+        "<p>The exact phrase <em>cathodic protection services</em> appears <strong>0 times</strong> on the page, and <em>cathodic protection company</em> appears once, inside a broken sentence (see SEO-006). The H1 <code>Cathodic Protection</code> describes a topic, not an offer, so it competes with Wikipedia-style informational pages rather than with service providers.</p>",
+        "<p>Google uses the title, H1 and main content to judge which query a page fits. One page can serve all four phrases because they share the same intent, but the wording needs to be on the page.</p>"
+      ],
+      "broken_code": "<title>Cathodic Protection Solutions | BSS Technologies</title>\n<meta name=\"description\" content=\"Protect your critical assets with BSS Technologies Cathodic Protection solutions. We offer certified engineering, design, and turnkey installation.\"/>\n<h1>Cathodic Protection</h1>",
+      "broken_language": "html",
+      "implementation_paragraphs": [
+        "<p>Use the title for the head term + UAE, the H1 for the offer, and work <em>services</em> and <em>company</em> into the hero and section headings. Don't repeat the same phrase everywhere; keep it natural.</p>"
+      ],
+      "fixed_code": "<title>Cathodic Protection Services in UAE | BSS Technologies</title>\n<meta name=\"description\" content=\"UAE cathodic protection company since 1998. NACE/AMPP-certified CP design, surveys, installation and maintenance for pipelines, tanks, marine and concrete structures. Offices in Abu Dhabi and Dubai.\"/>\n\n<h1>Cathodic Protection Services &amp; Solutions in the UAE</h1>\n<!-- Section headings, e.g.: -->\n<h2>Our Cathodic Protection Solutions</h2>\n<h2>Why BSS Technologies Is a Leading Cathodic Protection Company in the UAE</h2>",
+      "fixed_language": "html",
+      "verify": "View source: title, h1 and description contain 'UAE'; the exact phrases 'cathodic protection services' and 'cathodic protection company' each appear at least once in visible text."
+    },
+    {
+      "id": "SEO-003",
+      "severity": "high",
+      "confidence": 90,
+      "evidence_source": "Raw HTML: FAQ answer regions are <div data-state=\"closed\" hidden> with no content; answer text exists only in the Next.js flight payload (self.__next_f.push). Rendered DOM: 14 accordion triggers, answers mount on click.",
+      "pillars": ["SEO", "AEO", "GEO"],
+      "audit_group": "Traditional SEO",
+      "category": "Technical",
+      "section_title": "14 FAQ answers (~1,100 words) mount only on click → answers present in HTML, visually collapsed",
+      "section_intro": "The page's most detailed, keyword-rich content is invisible to crawlers.",
+      "page": "https://bsstechnologies.com/cathodic-protection",
+      "location": "FAQ section, Radix Accordion (AccordionContent)",
+      "finding_paragraphs": [
+        "<p>The FAQ answers cover standards (SP0169, ISO 15589, DNV RP B401), SACP vs ICCP, CIPS/DCVG, retrofitting, team certifications and operator specs (ADNOC, Saudi Aramco, KPC…). That is <strong>more text than the rest of the page combined</strong>, and it's exactly what answers the long-tail and AI queries around <em>cathodic protection services</em>.</p>",
+        "<p>Radix unmounts closed accordion panels, so the HTML contains empty <code>hidden</code> regions. Google does not click to expand content, and most AI crawlers don't execute JavaScript, so this content is effectively absent. The new <code>FAQPage</code> schema also needs this text to be on the page.</p>"
+      ],
+      "broken_code": "<div data-state=\"closed\" id=\"radix-…\" hidden=\"\" role=\"region\" …></div>\n<!-- answer text exists only inside self.__next_f.push([...]) -->",
+      "broken_language": "html",
+      "implementation_paragraphs": [
+        "<p>Render every answer in the server HTML and only hide it visually when collapsed. With Radix, add <code>forceMount</code> to <code>AccordionContent</code> and hide closed panels with CSS. Apply the same fix to the Corrosion Monitoring page and any other page using this component.</p>"
+      ],
+      "fixed_code": "<Accordion.Content\n  forceMount\n  className=\"overflow-hidden data-[state=closed]:hidden data-[state=open]:animate-accordion-down\"\n>\n  {answer}\n</Accordion.Content>",
+      "fixed_language": "tsx",
+      "verify": "curl -s https://bsstechnologies.com/cathodic-protection | grep -c 'Close Interval Potential Survey'  → 1 or more inside a <div>, not only inside self.__next_f.push"
+    },
+    {
+      "id": "SEO-004",
+      "severity": "high",
+      "confidence": 85,
+      "evidence_source": "Visible text scan: 'project' 2 (generic), 'case stud' 0, 'iso 9001' 0 (only inside hidden FAQ), 'manufactur' 0, no stats, no testimonials, no named projects in visible HTML",
+      "pillars": ["SEO", "AEO", "GEO"],
+      "audit_group": "Traditional SEO",
+      "category": "On-Page",
+      "section_title": "Claims without proof → named projects, numbers and certifications on the page",
+      "section_intro": "A 'company' query is a trust decision; the page asserts expertise but shows little evidence of it.",
+      "page": "https://bsstechnologies.com/cathodic-protection",
+      "location": "Body sections between 'Our Advanced Cathodic Protection Solutions' and the FAQ",
+      "finding_paragraphs": [
+        "<p>The visible page has no project examples, no numbers, and no certifications. The homepage already has strong proof that this page doesn't reuse: <strong>2000+ projects, 600+ team, 7M+ safe work-hours, 40+ countries, 28 years</strong>, plus ADNOC, COOEC and DEWA testimonials and featured CP projects (Dangote Refinery, Al Jubail Desalination). ISO 9001/14001/45001 and CP1–CP4 certifications only appear inside the hidden FAQ.</p>",
+        "<p>Google's quality guidelines put trust first on commercial pages, and AI engines recommend companies they can describe with concrete facts. Today an LLM summarising this page can only say BSS 'offers CP services'.</p>"
+      ],
+      "broken_code": "<!-- No stats row, no project/case-study block, no certification badges, no testimonials on /cathodic-protection -->",
+      "broken_language": "html",
+      "implementation_paragraphs": [
+        "<p>Add three server-rendered blocks: (1) a stats row reused from the homepage; (2) <strong>3–4 CP project cards</strong> with client, location, year, structure type and scope, linking to project pages if they exist; (3) a certifications strip (ISO 9001/14001/45001, AMPP/NACE CP1–CP4, IECEx for rectifiers) as text, not only images. Mention in-house manufacturing of anodes, transformer rectifiers and junction boxes, with links to those product pages.</p>"
+      ],
+      "fixed_code": "<section id=\"cp-proof\">\n  <h2>Cathodic Protection Projects Delivered by BSS Technologies</h2>\n  <ul class=\"stats\">\n    <li><strong>2000+</strong> projects delivered</li>\n    <li><strong>28 years</strong> in cathodic protection (since 1998)</li>\n    <li><strong>40+</strong> countries served</li>\n  </ul>\n  <article>\n    <h3>Ruwais 4th NGL Train – ADNOC Gas Processing, Abu Dhabi</h3>\n    <p><!-- structure type, CP system (ICCP/SACP), scope, year --></p>\n  </article>\n  <!-- 2–3 more project cards -->\n  <h3>Certifications</h3>\n  <p>ISO 9001, ISO 14001 and ISO 45001 certified. Engineers hold AMPP/NACE CP1–CP4 certifications.</p>\n</section>",
+      "fixed_language": "html",
+      "verify": "View source: the stats, at least 3 named projects and the certification text appear in the server HTML."
+    },
+    {
+      "id": "SEO-005",
+      "severity": "medium",
+      "confidence": 95,
+      "evidence_source": "Raw HTML: 'Trusted Clients' <h2> followed by an empty container; ADNOC.webp etc. referenced only in the flight payload. Rendered DOM (browser): 8 logos with alt text (Adnoc Group, Enoc, Saudi Aramco, KPC, PDO, TotalEnergies, Bapco Energies, Dangote Group)",
+      "pillars": ["SEO", "GEO"],
+      "audit_group": "LLM Visibility",
+      "category": "Other LLM Models",
+      "section_title": "Client logos render only in the browser → client names in server HTML",
+      "section_intro": "Eight major operator logos are the page's strongest trust signal, but the server HTML shows an empty section.",
+      "page": "https://bsstechnologies.com/cathodic-protection",
+      "location": "'Trusted Clients' carousel",
+      "finding_paragraphs": [
+        "<p>The server HTML contains the <code>Trusted Clients</code> heading and nothing else. The logos (with good alt text) are only added by JavaScript. Google renders JavaScript and will usually see them, but AI crawlers such as GPTBot, ClaudeBot and PerplexityBot mostly do not, so for them BSS has no named clients.</p>"
+      ],
+      "broken_code": "<h2>Trusted Clients</h2><div class=\"…\"><!-- empty in server HTML; carousel hydrates client-side --></div>",
+      "broken_language": "html",
+      "implementation_paragraphs": [
+        "<p>Render the logo list on the server (the carousel can still animate after hydration), and add one line of text naming the clients. Confirm you have permission to display each logo.</p>"
+      ],
+      "fixed_code": "<section aria-labelledby=\"clients\">\n  <h2 id=\"clients\">Trusted by Leading Energy Operators</h2>\n  <p>Our cathodic protection systems protect assets for ADNOC, ENOC, Saudi Aramco, KPC, PDO, TotalEnergies, Bapco Energies and Dangote.</p>\n  <ul class=\"logos\">\n    <li><img src=\"/api/media/file/ADNOC.webp\" alt=\"ADNOC Group logo\" width=\"160\" height=\"80\"></li>\n    <!-- … -->\n  </ul>\n</section>",
+      "fixed_language": "html",
+      "verify": "curl -s https://bsstechnologies.com/cathodic-protection | grep -c '<img[^>]*ADNOC'  → 1 or more"
+    },
+    {
+      "id": "SEO-006",
+      "severity": "medium",
+      "confidence": 98,
+      "evidence_source": "Raw HTML text: 'Being one of the Best Cathodic Protection Company, there are two primary ways we implement this technology based on' (sentence ends there); empty <h4> after 'What is Cathodic Protection?'",
+      "pillars": ["SEO", "AEO"],
+      "audit_group": "Traditional SEO",
+      "category": "On-Page",
+      "section_title": "Broken sentence + empty heading → clean copy in the 'Types of Cathodic Protection' section",
+      "section_intro": "A visible copy error sits in the only sentence that uses the phrase 'cathodic protection company'.",
+      "page": "https://bsstechnologies.com/cathodic-protection",
+      "location": "'Types of Cathodic Protection' intro paragraph; empty <h4> in 'What is Cathodic Protection?'",
+      "finding_paragraphs": [
+        "<p>The intro under <strong>Types of Cathodic Protection</strong> stops mid-sentence (<em>“…based on”</em>) and has a grammar error (<em>“one of the Best … Company”</em>). There is also an empty <code>&lt;h4&gt;</code>. Visible errors on a money page undermine trust with buyers and with quality raters, and self-praise like “Best Cathodic Protection Company” adds nothing without evidence.</p>"
+      ],
+      "broken_code": "<p>Being one of the Best Cathodic Protection Company, there are two primary ways we implement this technology based on</p>\n<h4></h4>",
+      "broken_language": "html",
+      "implementation_paragraphs": [
+        "<p>Rewrite the sentence and remove the empty heading.</p>"
+      ],
+      "fixed_code": "<p>As a cathodic protection company with 28 years of project experience, we select between two primary CP methods based on the structure, its environment, coating condition and required design life.</p>",
+      "fixed_language": "html",
+      "verify": "Search the page for 'based on' at the end of a paragraph and for <h4></h4>: both gone."
+    },
+    {
+      "id": "SEO-007",
+      "severity": "medium",
+      "confidence": 95,
+      "evidence_source": "Raw HTML: 7 sub-service links all use anchor text 'Know More'; primary CTA text 'CONTACT US'",
+      "pillars": ["SEO"],
+      "audit_group": "Traditional SEO",
+      "category": "On-Page",
+      "section_title": "'Know More' ×7 and 'CONTACT US' → descriptive anchors and a specific CTA",
+      "section_intro": "Internal anchor text tells Google what the linked page is about; seven identical anchors waste that signal.",
+      "page": "https://bsstechnologies.com/cathodic-protection",
+      "location": "'Our Advanced Cathodic Protection Solutions' cards; hero CTA",
+      "finding_paragraphs": [
+        "<p>All seven solution cards link out with <em>Know More</em>, so the sub-pages (CP engineering &amp; design, surveys, inspection, installation, concrete CP, marine CP, CP software) get no descriptive anchor from their parent hub. The hero CTA is a generic <em>CONTACT US</em>.</p>"
+      ],
+      "broken_code": "<a href=\"/cp-engineering-and-design\">Know More</a>\n<a href=\"/cp-surveys-and-monitoring\">Know More</a>\n<!-- …×7 -->\n<a href=\"/contact-us\">CONTACT US</a>",
+      "broken_language": "html",
+      "implementation_paragraphs": [
+        "<p>Make each card title the link, or change the anchor to describe the target. Make the CTA describe the next step.</p>"
+      ],
+      "fixed_code": "<a href=\"/cp-engineering-and-design\">CP engineering &amp; design services</a>\n<a href=\"/cp-surveys-and-monitoring\">CP surveys (CIPS, DCVG) &amp; monitoring</a>\n<!-- … -->\n<a href=\"/contact-us\">Request a cathodic protection quote</a>",
+      "fixed_language": "html",
+      "verify": "No 'Know More' anchors remain on the page; each sub-service link text names the service."
+    },
+    {
+      "id": "GEO-001",
+      "severity": "medium",
+      "confidence": 60,
+      "evidence_source": "Organization.sameAs on the live site lists only LinkedIn; Google Business Profile and UAE directory presence not verified (needs owner input)",
+      "pillars": ["SEO", "GEO"],
+      "audit_group": "LLM Visibility",
+      "category": "Other LLM Models",
+      "section_title": "Thin entity footprint → Business Profile, directories and richer sameAs",
+      "section_intro": "For 'company in UAE' queries, Google and LLMs lean on third-party sources that confirm the business exists and what it does.",
+      "pages_affected": ["https://bsstechnologies.com/", "https://bsstechnologies.com/cathodic-protection"],
+      "location": "Off-page / Organization schema sameAs",
+      "finding_paragraphs": [
+        "<p>The site's <code>sameAs</code> lists only LinkedIn. I couldn't confirm a verified Google Business Profile for the Abu Dhabi and Dubai offices. Local and AI answers for <em>cathodic protection company UAE</em> draw on Business Profiles, industry directories and press, not only the company's own site.</p>",
+        "<p>Directory listings are also inconsistent. Yellow Pages UAE lists <em>B S S Technologies, Technopark, Jebel Ali</em>, while the site gives Abu Dhabi (P.O. Box 33464) and Dubai (P.O. Box 52455) with no street addresses. Mismatched names and addresses weaken the entity match.</p>"
+      ],
+      "broken_code": "\"sameAs\": [\"https://ae.linkedin.com/company/bin-sari-specialized-technologies\"]",
+      "broken_language": "json",
+      "implementation_paragraphs": [
+        "<p>Claim or verify a Google Business Profile for each office (category such as “Corrosion protection service” / “Engineering consultant”), with the same name, address and phone as the site. List the company in relevant UAE and industry directories (AMPP member listings, UAE business directories, oil and gas supplier registers). Create a Wikidata item if the company qualifies. Add every verified profile URL to <code>sameAs</code>.</p>"
+      ],
+      "fixed_code": "\"sameAs\": [\n  \"https://ae.linkedin.com/company/bin-sari-specialized-technologies\",\n  \"<Google Business Profile URL – Abu Dhabi>\",\n  \"<Wikidata URL if created>\",\n  \"<official YouTube channel if created>\"\n]",
+      "fixed_language": "json",
+      "verify": "Search 'BSS Technologies Abu Dhabi' on Google Maps: a verified profile appears with the site URL and matching phone number."
+    },
+    {
+      "id": "SEO-008",
+      "severity": "medium",
+      "confidence": 70,
+      "evidence_source": "Visible word count ~650 (main, excl. footer and hidden FAQ); no internal links into the page from articles or resources; /resources has no CP guides linking here",
+      "pillars": ["SEO", "AEO", "GEO"],
+      "audit_group": "Traditional SEO",
+      "category": "On-Page",
+      "section_title": "Single hub page with no supporting content → hub + UAE-focused supporting articles",
+      "section_intro": "Head terms are won by a site that covers the topic, not by one page.",
+      "page": "https://bsstechnologies.com/cathodic-protection",
+      "location": "Site architecture / internal linking",
+      "finding_paragraphs": [
+        "<p>UAE competitor service pages are thin as well: CTS Group about 130 words, Leasecon about 280, Index Emirates about 800 and Colossal Consultants about 950 (with a 5-question FAQ). None of them names projects or lists standards in detail, so depth and proof are a winnable gap. The visible page is about <strong>650 words</strong> of mostly short cards. Google has no word-count target, but buyers researching CP in the UAE ask questions this page doesn't answer: cost drivers, design life, which standard applies to a given structure, UAE soil and seawater conditions, how long a project takes. Nothing on the site answers these and links back to this hub.</p>"
+      ],
+      "broken_code": "<!-- No articles in /resources link to /cathodic-protection with descriptive anchors -->",
+      "broken_language": "html",
+      "implementation_paragraphs": [
+        "<p>Publish 4–6 supporting articles, each linking to this page with descriptive anchor text, for example: <em>ICCP vs sacrificial anodes: which suits your UAE pipeline</em>; <em>Cathodic protection for storage tanks in the UAE</em>; <em>How CIPS and DCVG surveys work</em>; <em>Cathodic protection cost factors</em>; <em>CP design standards explained (ISO 15589, SP0169)</em>. Add 2–3 short sections to the hub itself: industries and structures protected, our CP process (survey → design → manufacture → install → commission → monitor), and a project timeline overview.</p>"
+      ],
+      "fixed_code": "<!-- In each supporting article -->\n<p>Need a CP system designed and installed? See our <a href=\"/cathodic-protection\">cathodic protection services in the UAE</a>.</p>",
+      "fixed_language": "html",
+      "verify": "Search Console > Links > Internal links: /cathodic-protection gains links from new /resources articles."
+    },
+    {
+      "id": "SEO-009",
+      "severity": "low",
+      "confidence": 95,
+      "evidence_source": "Raw HTML <img> alt values: 'Design', 'Survey Icon Red', 'background image', 'CTA image'; Pipeline_CP_Diagram.webp has alt=\"\"",
+      "pillars": ["SEO"],
+      "audit_group": "Traditional SEO",
+      "category": "On-Page",
+      "section_title": "Generic / empty alt on informative images → descriptive alt text",
+      "section_intro": "The CP diagram is real content but has empty alt text.",
+      "page": "https://bsstechnologies.com/cathodic-protection",
+      "location": "<img> elements in 'What is Cathodic Protection?' and solution cards",
+      "finding_paragraphs": [
+        "<p>The pipeline CP diagram explains the topic but has <code>alt=\"\"</code>. Several icons have file-name style alt text (<em>Survey Icon Red</em>, <em>Design</em>), which reads badly to screen readers. Decorative icons should be <code>alt=\"\"</code>; informative images should be described.</p>"
+      ],
+      "broken_code": "<img src=\"…Pipeline_CP_Diagram.webp…\" alt=\"\">\n<img src=\"…Design-Red.webp…\" alt=\"Design\">",
+      "broken_language": "html",
+      "implementation_paragraphs": ["<p>Describe the diagram; mark pure icons as decorative.</p>"],
+      "fixed_code": "<img src=\"…Pipeline_CP_Diagram.webp…\" alt=\"Diagram of impressed current cathodic protection on a buried pipeline: transformer rectifier, anode ground bed and test station\">\n<img src=\"…Design-Red.webp…\" alt=\"\">",
+      "fixed_language": "html",
+      "verify": "Run Lighthouse > Accessibility: no 'image elements do not have [alt]' and the diagram alt is descriptive."
+    },
+    {
+      "id": "SEO-010",
+      "severity": "low",
+      "confidence": 95,
+      "evidence_source": "DOM: no visible breadcrumb nav; BreadcrumbList schema present",
+      "pillars": ["SEO"],
+      "audit_group": "Traditional SEO",
+      "category": "On-Page",
+      "section_title": "Breadcrumb in schema only → visible breadcrumb",
+      "section_intro": "A visible breadcrumb helps users and matches the schema.",
+      "page": "https://bsstechnologies.com/cathodic-protection",
+      "location": "Below the hero",
+      "finding_paragraphs": ["<p>The page marks up a breadcrumb but doesn't show one. A visible trail (<em>Home › Solutions › Cathodic Protection</em>) aids navigation and keeps markup aligned with visible content.</p>"],
+      "broken_code": "<!-- BreadcrumbList in JSON-LD; no visible breadcrumb -->",
+      "broken_language": "html",
+      "implementation_paragraphs": ["<p>Add a small breadcrumb under the hero.</p>"],
+      "fixed_code": "<nav aria-label=\"Breadcrumb\">\n  <ol>\n    <li><a href=\"/\">Home</a></li>\n    <li aria-current=\"page\">Cathodic Protection</li>\n  </ol>\n</nav>",
+      "fixed_language": "html",
+      "verify": "Breadcrumb visible on the page; Rich Results Test shows a valid BreadcrumbList."
+    },
+    {
+      "id": "SEO-011",
+      "severity": "low",
+      "confidence": 98,
+      "evidence_source": "curl http://bsstechnologies.com/cathodic-protection → 301 https://www.bsstechnologies.com/cathodic-protection → 301 https://bsstechnologies.com/cathodic-protection; no Strict-Transport-Security header",
+      "pillars": ["SEO"],
+      "audit_group": "Traditional SEO",
+      "category": "Technical",
+      "section_title": "Two-hop HTTP redirect, no HSTS → single 301 + HSTS",
+      "section_intro": "Minor server hygiene.",
+      "pages_affected": ["Site-wide"],
+      "location": "Apache virtual host config",
+      "finding_paragraphs": ["<p><code>http://</code> redirects to <code>https://www.</code>, which redirects again to the non-www host. It works, but each hop is wasted for crawlers and users. No HSTS header is sent.</p>"],
+      "broken_code": "http://bsstechnologies.com/x → 301 → https://www.bsstechnologies.com/x → 301 → https://bsstechnologies.com/x",
+      "broken_language": "bash",
+      "implementation_paragraphs": ["<p>Redirect every http and www variant straight to <code>https://bsstechnologies.com</code> and add HSTS.</p>"],
+      "fixed_code": "RewriteEngine On\nRewriteCond %{HTTPS} off [OR]\nRewriteCond %{HTTP_HOST} ^www\\. [NC]\nRewriteRule ^ https://bsstechnologies.com%{REQUEST_URI} [L,R=301]\nHeader always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"",
+      "fixed_language": "bash",
+      "verify": "curl -sI http://bsstechnologies.com/cathodic-protection → one 301 straight to https://bsstechnologies.com/…; HTTPS response includes Strict-Transport-Security."
+    },
+    {
+      "id": "GEO-002",
+      "severity": "info",
+      "confidence": 98,
+      "evidence_source": "curl https://bsstechnologies.com/llms.txt → 404",
+      "pillars": ["GEO"],
+      "audit_group": "LLM Visibility",
+      "category": "Other LLM Models",
+      "section_title": "No llms.txt → optional company summary file",
+      "section_intro": "Optional. Google says it neither helps nor hurts Search.",
+      "pages_affected": ["Site-wide"],
+      "location": "/llms.txt",
+      "finding_paragraphs": ["<p>There is no <code>/llms.txt</code>. Google does not use it; some other AI tools may read it. Low effort, low expected impact.</p>"],
+      "broken_code": "GET /llms.txt → 404",
+      "broken_language": "bash",
+      "implementation_paragraphs": ["<p>If you want one, keep it short and factual.</p>"],
+      "fixed_code": "# BSS Technologies\n> Bin Sari Specialized Technologies: UAE-based cathodic protection and electrochemistry company since 1998 (Abu Dhabi, Dubai).\n\n## Services\n- [Cathodic protection services](https://bsstechnologies.com/cathodic-protection)\n- [Corrosion monitoring](https://bsstechnologies.com/corrosion-monitoring)",
+      "fixed_language": "bash",
+      "verify": "curl -s https://bsstechnologies.com/llms.txt → 200"
+    }
+  ]
+}
