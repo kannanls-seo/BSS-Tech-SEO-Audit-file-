@@ -1,0 +1,147 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://bsstechnologies.com/cathodic-protection#webpage",
+      "url": "https://bsstechnologies.com/cathodic-protection",
+      "name": "Cathodic Protection Solutions | BSS Technologies",
+      "description": "Protect your critical assets with BSS Technologies Cathodic Protection solutions. We offer certified engineering, design, and turnkey installation.",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://bsstechnologies.com/#website" },
+      "about": { "@id": "https://bsstechnologies.com/cathodic-protection#service" },
+      "mainEntity": { "@id": "https://bsstechnologies.com/cathodic-protection#service" },
+      "breadcrumb": { "@id": "https://bsstechnologies.com/cathodic-protection#breadcrumb" },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://bsstechnologies.com/api/media/file/CP_Monitoring_Inspection_Maintenance-1.webp"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://bsstechnologies.com/cathodic-protection#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bsstechnologies.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Cathodic Protection", "item": "https://bsstechnologies.com/cathodic-protection" }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://bsstechnologies.com/cathodic-protection#service",
+      "name": "Cathodic Protection Solutions",
+      "alternateName": "CP Lifecycle Management",
+      "serviceType": "Cathodic protection",
+      "url": "https://bsstechnologies.com/cathodic-protection",
+      "description": "BSS Technologies manages the complete lifecycle of Cathodic Protection (CP) systems to neutralize galvanic and electrolytic corrosion. NACE certified engineers handle feasibility, FEED, surveys, system design, and turnkey installation to maximize an asset's design life.",
+      "image": "https://bsstechnologies.com/api/media/file/CP_Monitoring_Inspection_Maintenance-1.webp",
+      "provider": { "@id": "https://bsstechnologies.com/#organization" },
+      "areaServed": [
+        { "@type": "Country", "name": "United Arab Emirates" },
+        { "@type": "Country", "name": "Saudi Arabia" },
+        { "@type": "Country", "name": "Qatar" },
+        { "@type": "Country", "name": "Kuwait" },
+        { "@type": "Country", "name": "India" },
+        { "@type": "Country", "name": "Nigeria" },
+        { "@type": "Country", "name": "Algeria" }
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Asset owners, operators and EPC contractors in oil and gas, utilities, marine and civil infrastructure"
+      },
+      "category": [
+        "Sacrificial (Galvanic) Anode Cathodic Protection (SACP)",
+        "Impressed Current Cathodic Protection (ICCP)"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Cathodic Protection Solutions",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CP Engineering & Design", "url": "https://bsstechnologies.com/cp-engineering-and-design", "description": "FEED, detailed engineering and design for ICCP and Sacrificial Cathodic Protection systems to meet all industry and client standards." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CP Surveys & Monitoring", "url": "https://bsstechnologies.com/cp-surveys-and-monitoring", "description": "Precise field diagnostics including Soil Resistivity, CIPS and DCVG to map corrosion risks and stray current interference." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CP Inspection & Maintenance", "url": "https://bsstechnologies.com/cathodic-protection-inspection", "description": "Routine field auditing, system diagnostics, and preventive maintenance for Cathodic Protection Units to ensure continuous asset protection." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CP Installation & Commissioning", "url": "https://bsstechnologies.com/cathodic-protection-installation", "description": "Turnkey project execution delivered by certified technical teams, ensuring complete system integration and operational readiness." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Concrete Cathodic Protection", "url": "https://bsstechnologies.com/concrete-cathodic-protection-system", "description": "Corrosion mitigation for civil infrastructure, designed to halt rebar degradation and ensure structural integrity." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Marine & Offshore Cathodic Protection", "url": "https://bsstechnologies.com/marine-and-offshore-cp", "description": "Galvanic and marine ICCP systems to defend offshore structures, subsea pipelines, and vessel hulls." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CP Software", "url": "https://bsstechnologies.com/cp-softwares", "description": "CP software solutions providing real-time evaluation and reliable corrosion control for integrity management." } }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bsstechnologies.com/cathodic-protection#faq",
+      "isPartOf": { "@id": "https://bsstechnologies.com/cathodic-protection#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Cathodic Protection (CP) and how does it stop asset corrosion?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Cathodic Protection (CP) is an electrochemical technique used to stop corrosion on buried, submerged, or concrete encased steel infrastructure. Passing a small direct current (DC) from an external power source or sacrificial anode forces the metallic structure to act as a cathode. This neutralizes oxidation, preventing rust and structural degradation on pipelines, tank farms, marine berths, and industrial utilities across Middle Eastern, European, and global energy corridors." }
+        },
+        {
+          "@type": "Question",
+          "name": "What CP engineering and FEED design services do you provide?",
+          "acceptedAnswer": { "@type": "Answer", "text": "At Bin Sari Specialized Technologies (BSS Technologies), our AMPP / NACE certified engineering team delivers end to end Front End Engineering Design (FEED) and detailed system engineering. We calculate current demand, model potential attenuation, select optimum anode chemistries, and size shallow or deep well ground beds. Every package includes cable routing schematics, Transformer Rectifier sizing, and stray current interference mitigation plans tailored to local operating environments across the UAE, GCC, North Africa, Asia, and Europe." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Concrete Cathodic Protection halt rebar corrosion in civil infrastructure?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Chloride ingress from seawater, brackish groundwater, or atmospheric salts breaks down the passive oxide layer on embedded steel rebar, causing expansive rust cracking and concrete spalling. Concrete CP installs discrete titanium mesh, ribbon, or probe anodes inside or on the concrete element. Applying a controlled electrical current through the rebar halts active corrosion, extending the service life of bridges, marine jetties, parking structures, and industrial foundations without destructive demolition." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is included in routine CP inspection and preventive maintenance?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Cathodic protection systems require regular maintenance audits to keep current distribution balanced and prevent under protection or over protection, which can induce hydrogen embrittlement on high strength steels. Inspections cover Transformer Rectifier DC voltage and current outputs, permanent reference electrode calibration, explosion proof Exd junction box checks, test station terminal testing, and rectifier tap adjustments." }
+        },
+        {
+          "@type": "Question",
+          "name": "What scope is covered during turnkey CP installation and commissioning?",
+          "acceptedAnswer": { "@type": "Answer", "text": "BSS Technologies manages the full construction lifecycle: complete installation supervision for vertical deep well borehole drilling, horizontal trench excavation, carbonaceous coke breeze backfilling, cable trenching, exothermic pin brazing, and Transformer Rectifier installation. Once physical assembly is complete, certified engineers energize the system, run depolarization testing, balance current outputs, and hand over baseline commissioning documentation." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which international standards govern your Cathodic Protection designs and services?",
+          "acceptedAnswer": { "@type": "Answer", "text": "All engineering calculations, equipment manufacturing, field surveys, and site procedures comply with major international codes, including: AMPP / NACE: SP0169 (underground pipelines), SP0176 (offshore structures), SP0290 (atmospheric concrete), SP0177 (AC mitigation). ISO: ISO 15589-1 (onshore pipelines), ISO 15589-2 (offshore pipelines), ISO 12696 (concrete CP). DNV: DNV RP B401 (galvanic anode design). Operator Specs: Full alignment with ADNOC, Saudi Aramco, KPC, PDO, TotalEnergies, Eni, Shell DEP and other international client standards and specifications." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you identify and mitigate AC and DC stray current interference?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Stray currents from nearby overhead high voltage AC lines, DC transit networks, or foreign CP ground beds cause rapid localized pipe wall thinning where current discharges back into the soil. Dynamic interference surveys map current entry and exit points. Engineers then design and install targeted mitigation systems, including solid state decouplers, zinc grounding cell beds, polarization cells, or automated resistance bonding panels." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Sacrificial Anode (SACP) and Impressed Current (ICCP) systems?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sacrificial Anode Cathodic Protection (SACP) relies on reactive metal alloys like zinc, aluminium, or magnesium. These anodes corrode over time to supply protection current without needing external electrical power, making SACP ideal for well coated pipelines, short utility runs, vessel interiors, and offshore platform jackets. Impressed Current Cathodic Protection (ICCP) uses an external DC power source (such as a Transformer Rectifier) paired with durable, low wear anodes like Mixed Metal Oxide (MMO), High Silicon Iron, or Graphite. ICCP delivers much higher current outputs over extended distances, making it the primary choice for cross country oil and gas pipelines, refinery storage tank bottoms, deep well beds, and major port facilities." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are specialized field surveys like CIPS and DCVG essential for pipelines?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Routine test post potential checks only give spot readings. Specialized field surveys evaluate the condition of the entire pipeline alignment. Close Interval Potential Survey (CIPS): Measures pipe to soil potentials at one meter intervals to confirm whether protection potential meets industry criteria (-0.85V vs CSE). Direct Current Voltage Gradient (DCVG): Accurately pinpoints coating defects (holidays) and assesses their relative severity without excavating the pipe. Soil Resistivity Surveys: Evaluates ground conditions using the Wenner 4 pin method to select optimal ground bed locations. AC/DC Interference Mapping: Identifies stray current from high voltage transmission lines, electrified rail, or third party pipelines so proper bonding or grounding can be engineered." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Marine & Offshore CP solutions protect subsea and harbour structures?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Subsea and harbour assets face aggressive marine corrosion due to high seawater conductivity, wave action, and bio fouling. Marine corrosion control combines heavy duty galvanic anodes (aluminium and zinc alloys cast to DNV RP B401 standards) for subsea pipelines and platform jackets, alongside marine ICCP systems using specialized disc anodes (like AquaDisc™), linear wire anodes, or flush hull plates for ships, berths, and sheet pile quay walls operating in Middle Eastern waters, European offshore sectors, and international shipping lanes." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Remote Monitoring & Control (RMCS) digitize pipeline integrity management?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Remote Monitoring Units (RMUs) installed at Transformer Rectifiers and key test stations automatically record pipe to soil potentials, rectifier outputs, and instant off readings. This data feeds directly into your central SCADA system or integrity management portal, flagging power outages, rectifier trips, or potential drops immediately without waiting for scheduled field visits." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Cathodic Protection be retrofitted onto aging pipelines and mature facilities?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Retrofitting is the most cost-effective method to halt active corrosion on mature pipelines, tank farm bottom plates, and aging offshore platforms. Installing new deep well ground beds, pre-packaged canister anodes, or subsea anode sleds restores full cathodic protection without the capital expenditure and operational downtime of replacing physical piping." }
+        },
+        {
+          "@type": "Question",
+          "name": "What professional qualifications do your engineering and site teams hold?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Engineering, survey, and commissioning personnel at BSS Technologies hold official AMPP/NACE certifications (CP1 Tester, CP2 Technician, CP3 Technologist, and CP4 Specialist). All manufacturing, equipment assembly, and site execution operate under ISO 9001 (Quality), ISO 14001 (Environmental), and ISO 45001 (Occupational Health & Safety) certified management systems." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why choose Bin Sari Specialized Technologies for Cathodic Protection projects?",
+          "acceptedAnswer": { "@type": "Answer", "text": "With over 28 years of industry experience supporting operators and EPC contractors across the UAE, GCC, North Africa, Europe, and international project locations, Bin Sari Specialized Technologies (BSS Technologies) provides complete in house capabilities. We combine anode, Transformer Rectifier, and junction box manufacturing with FEED engineering, specialized field surveys, and full EPC project execution to deliver certified asset integrity solutions worldwide." }
+        }
+      ]
+    }
+  ]
+}
